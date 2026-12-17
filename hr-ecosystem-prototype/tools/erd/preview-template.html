@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ERD preview and layout check</title>
+<style>
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #E5E7EB; }
+  .bar { position: sticky; top: 0; z-index: 9; background: #111827; color: #fff; padding: 8px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .bar button { font-size: 13px; }
+  .page { position: relative; background: #fff; margin: 20px; transform-origin: 0 0; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .v { position: absolute; box-sizing: border-box; overflow: hidden; }
+  .lbl { position: absolute; transform: translate(-50%,-50%); background: #fff; font-size: 13px; text-align: center; line-height: 1.2; padding: 1px 3px; white-space: nowrap; }
+  svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+  #report { white-space: pre-wrap; font: 12px monospace; background: #fff; margin: 20px; padding: 10px; }
+</style></head>
+<body>
+<div class="bar"><b>ERD preview</b><span id="tabs"></span><label>Zoom <select id="zoom"><option>0.35</option><option selected>0.5</option><option>0.75</option><option>1</option></select></label></div>
+<div id="host"></div><div id="report"></div>
+<script>/*__XML__*/</script>
+<script>
+(function () {
+  const doc = new DOMParser().parseFromString(window.ERD_XML, "text/xml");
+  const diagrams = [...doc.getElementsByTagName("diagram")];
+  const host = document.getElementById("host"), tabs = document.getElementById("tabs");
+  const report = { pages: {}, heights: {} };
+  const styleOf = (s) => { const o = {}; (s || "").split(";").forEach(p => { if (!p) return; const i = p.indexOf("="); if (i < 0) o[p] = true; else o[p.slice(0, i)] = p.slice(i + 1); }); return o; };
+  const zoomSel = document.getElementById("zoom");
+
+  diagrams.forEach((d, di) => {
+    const model = d.getElementsByTagName("mxGraphModel")[0];
+    const pw = +model.getAttribute("pageWidth"), ph = +model.getAttribute("pageHeight");
+    const page = document.createElement("div"); page.className = "page"; page.style.width = pw + "px"; page.style.height = ph + "px"; page.id = "pg" + di;
+    const title = document.createElement("h2"); title.textContent = d.getAttribute("name"); title.style.margin = "20px"; host.appendChild(title); host.appendChild(page);
+    const b = document.createElement("button"); b.textContent = (di + 1); b.onclick = () => title.scrollIntoView(); tabs.appendChild(b);
+    const cells = {}; [...model.getElementsByTagName("mxCell")].forEach(c => { cells[c.getAttribute("id")] = c; });
+    const abs = {};
+    const geo = (c) => c.getElementsByTagName("mxGeometry")[0];
+    const absOf = (id) => {
+      if (abs[id]) return abs[id];
+      const c = cells[id], g = geo(c); const p = c.getAttribute("parent");
+      const base = (p && p !== "1" && p !== "0") ? absOf(p) : { x: 0, y: 0 };
+      return abs[id] = { x: base.x + +(g.getAttribute("x") || 0), y: base.y + +(g.getAttribute("y") || 0), w: +g.getAttribute("width"), h: +g.getAttribute("height") };
+    };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("width", pw); svg.setAttribute("height", ph);
+    const boxes = [];
+    Object.values(cells).forEach(c => {
+      if (c.getAttribute("vertex") !== "1") return;
+      const id = c.getAttribute("id"), st = styleOf(c.getAttribute("style")), a = absOf(id);
+      const el = document.createElement("div"); el.className = "v"; el.id = "c-" + id;
+      Object.assign(el.style, { left: a.x + "px", top: a.y + "px", width: a.w + "px", height: a.h + "px", fontSize: (st.fontSize || 12) + "px", color: st.fontColor || "#000", fontFamily: "Helvetica, Arial, sans-serif" });
+      if (st.fillColor && st.fillColor !== "none") el.style.background = st.fillColor;
+      if (st.strokeColor && st.strokeColor !== "none") el.style.border = `${st.strokeWidth || 1}px ${st.dashed ? "dashed" : "solid"} ${st.strokeColor}`;
+      if (st.rounded === "1") el.style.borderRadius = "8px";
+      const val = c.getAttribute("value") || "";
+      if (st.swimlane) {
+        el.style.background = st.swimlaneFillColor || "#fff";
+        const hd = document.createElement("div"); Object.assign(hd.style, { height: st.startSize + "px", background: st.fillColor, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", textAlign: "center", padding: "0 8px" });
+        hd.innerHTML = val; el.appendChild(hd);
+      } else if (st.text) {
+        el.style.padding = (st.spacing || 2) + "px"; el.style.textAlign = st.align || "left"; el.innerHTML = val;
+      } else {
+        el.style.display = "flex"; el.style.alignItems = st.verticalAlign === "top" ? "flex-start" : "center"; el.style.justifyContent = "center"; el.style.textAlign = "center";
+        el.style.padding = (st.spacing || 4) + "px"; const inner = document.createElement("div"); inner.innerHTML = val; el.appendChild(inner);
+      }
+      page.appendChild(el);
+      const p = c.getAttribute("parent");
+      if (p === "1" && !/-band$|-title$|-sub$/.test(id) && !(st.text && !st.strokeColor)) boxes.push({ id, ...a, el });
+      if (p === "1" && st.text && st.strokeColor && st.strokeColor !== "none") { /* panels counted above */ }
+    });
+    /* edges */
+    const segs = [], labels = [];
+    const side = (v) => v;
+    Object.values(cells).forEach(c => {
+      if (c.getAttribute("edge") !== "1") return;
+      const st = styleOf(c.getAttribute("style")), g = geo(c);
+      let pts = [];
+      const sp = [...g.getElementsByTagName("mxPoint")];
+      const src = c.getAttribute("source"), tgt = c.getAttribute("target");
+      const way = sp.filter(p => !p.getAttribute("as")).map(p => [+p.getAttribute("x"), +p.getAttribute("y")]);
+      if (src && tgt) {
+        const s = absOf(src), t = absOf(tgt);
+        let a, z;
+        if (st.exitX != null) a = [s.x + s.w * +st.exitX, s.y + s.h * +st.exitY]; else a = [s.x + s.w, s.y + s.h / 2];
+        if (st.entryX != null) z = [t.x + t.w * +st.entryX, t.y + t.h * +st.entryY]; else z = [t.x, t.y + t.h / 2];
+        if (st.exitX == null && Math.abs((s.x + s.w / 2) - (t.x + t.w / 2)) < 5) { a = [s.x + s.w / 2, s.y + s.h]; z = [t.x + t.w / 2, t.y]; }
+        if (!way.length && st.edgeStyle && Math.abs(a[0] - z[0]) > 2 && Math.abs(a[1] - z[1]) > 2) { const horiz = st.exitX == null || st.exitX === "1" || st.exitX === "0"; way.push(...(horiz ? [[(a[0] + z[0]) / 2, a[1]], [(a[0] + z[0]) / 2, z[1]]] : [[a[0], (a[1] + z[1]) / 2], [z[0], (a[1] + z[1]) / 2]])); }
+        pts = [a, ...way, z];
+        if (c.getAttribute("value")) segs.push({ id: c.getAttribute("id"), src, tgt, pts });
+      } else {
+        const s = sp.find(p => p.getAttribute("as") === "sourcePoint"), t = sp.find(p => p.getAttribute("as") === "targetPoint");
+        pts = [[+s.getAttribute("x"), +s.getAttribute("y")], [+t.getAttribute("x"), +t.getAttribute("y")]];
+      }
+      const pl = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      pl.setAttribute("points", pts.map(p => p.join(",")).join(" ")); pl.setAttribute("fill", "none");
+      pl.setAttribute("stroke", st.strokeColor || "#000"); pl.setAttribute("stroke-width", st.strokeWidth || 1); if (st.dashed) pl.setAttribute("stroke-dasharray", "8 5");
+      svg.appendChild(pl);
+      const mark = (p, q, type) => { if (!type || type === "none") return; const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+        const ln = (x1, y1, x2, y2) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", x2); l.setAttribute("y2", y2); l.setAttribute("stroke", st.strokeColor || "#000"); l.setAttribute("stroke-width", 2); svg.appendChild(l); };
+        if (/Many/.test(type)) { ln(p[0] + ux * 14, p[1] + uy * 14, p[0] + nx * 8, p[1] + ny * 8); ln(p[0] + ux * 14, p[1] + uy * 14, p[0] - nx * 8, p[1] - ny * 8); }
+        if (/mandOne|oneToMany/i.test(type)) { ln(p[0] + ux * 18 + nx * 8, p[1] + uy * 18 + ny * 8, p[0] + ux * 18 - nx * 8, p[1] + uy * 18 - ny * 8); }
+        if (/mandOne/.test(type)) { ln(p[0] + ux * 24 + nx * 8, p[1] + uy * 24 + ny * 8, p[0] + ux * 24 - nx * 8, p[1] + uy * 24 - ny * 8); }
+        if (/zeroTo/.test(type)) { const ci = document.createElementNS("http://www.w3.org/2000/svg", "circle"); ci.setAttribute("cx", p[0] + ux * 24); ci.setAttribute("cy", p[1] + uy * 24); ci.setAttribute("r", 5); ci.setAttribute("fill", "#fff"); ci.setAttribute("stroke", st.strokeColor); ci.setAttribute("stroke-width", 2); svg.appendChild(ci); }
+        if (type === "block") { const tri = document.createElementNS("http://www.w3.org/2000/svg", "polygon"); tri.setAttribute("points", `${p[0]},${p[1]} ${p[0] + ux * 12 + nx * 6},${p[1] + uy * 12 + ny * 6} ${p[0] + ux * 12 - nx * 6},${p[1] + uy * 12 - ny * 6}`); tri.setAttribute("fill", st.strokeColor); svg.appendChild(tri); } };
+      mark(pts[0], pts[1], st.startArrow); mark(pts[pts.length - 1], pts[pts.length - 2], st.endArrow);
+      const val = c.getAttribute("value");
+      if (val) {
+        let total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        let half = total / 2, mid = pts[0];
+        for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (half <= L) { mid = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * half / L, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * half / L]; break; } half -= L; }
+        const l = document.createElement("div"); l.className = "lbl"; l.innerHTML = val; l.style.left = mid[0] + "px"; l.style.top = mid[1] + "px"; l.style.fontSize = (st.fontSize || 11) + "px"; page.appendChild(l);
+        labels.push({ id: c.getAttribute("id"), el: l, src, tgt });
+      }
+    });
+    page.appendChild(svg);
+
+    /* checks */
+    const R = { overflow: [], overlap: [], crossings: [], labelOnBox: [], labelOnLabel: [] };
+    Object.entries(window.ERD_MEASURE).forEach(([cid, [k, part]]) => {
+      const el = document.getElementById("c-" + cid); if (!el || !el.closest("#pg" + di)) return;
+      const need = el.scrollHeight;
+      if (need > el.clientHeight + 1) R.overflow.push(`${cid} needs ${need} has ${el.clientHeight}`);
+      const key = k.startsWith("panel:") ? k : k;
+      if (k.startsWith("panel:")) report.heights[k] = Math.max(report.heights[k] || 0, need);
+      else { const o = report.heights[k] = report.heights[k] || {}; const val = part === "table" ? need - 6 : need; o[part] = Math.max(o[part] || 0, val); }
+    });
+    const inter = (a, b, pad) => a.x < b.x + b.w - pad && b.x < a.x + a.w - pad && a.y < b.y + b.h - pad && b.y < a.y + a.h - pad;
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (inter(boxes[i], boxes[j], 0)) R.overlap.push(boxes[i].id + " x " + boxes[j].id);
+    const segHits = (p, q, b) => { const minx = Math.min(p[0], q[0]), maxx = Math.max(p[0], q[0]), miny = Math.min(p[1], q[1]), maxy = Math.max(p[1], q[1]); return maxx > b.x + 2 && minx < b.x + b.w - 2 && maxy > b.y + 2 && miny < b.y + b.h - 2; };
+    segs.forEach(s => { for (let i = 1; i < s.pts.length; i++) boxes.forEach(b => { if (b.id === s.src || b.id === s.tgt) return; if (segHits(s.pts[i - 1], s.pts[i], b)) R.crossings.push(`${s.id} (${s.src}->${s.tgt}) crosses ${b.id}`); }); });
+    const pr = page.getBoundingClientRect();
+    const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height }; };
+    labels.forEach(l => { const r = rectOf(l.el); boxes.forEach(b => { if (inter(r, b, 2)) R.labelOnBox.push(`${l.id} label on ${b.id}`); }); });
+    for (let i = 0; i < labels.length; i++) for (let j = i + 1; j < labels.length; j++) if (inter(rectOf(labels[i].el), rectOf(labels[j].el), 0)) R.labelOnLabel.push(labels[i].id + " x " + labels[j].id);
+    report.pages[d.getAttribute("name")] = R;
+  });
+  const applyZoom = () => document.querySelectorAll(".page").forEach(p => { p.style.transform = `scale(${zoomSel.value})`; p.style.marginBottom = (-(1 - zoomSel.value) * p.offsetHeight + 20) + "px"; p.style.marginRight = (-(1 - zoomSel.value) * p.offsetWidth) + "px"; });
+  zoomSel.onchange = applyZoom; applyZoom();
+  window.ERD_REPORT = report;
+  const sum = Object.entries(report.pages).map(([n, r]) => `${n}: overflow ${r.overflow.length}, overlap ${r.overlap.length}, crossings ${r.crossings.length}, label-on-box ${r.labelOnBox.length}, label-on-label ${r.labelOnLabel.length}`).join("\n");
+  document.getElementById("report").textContent = sum;
+})();
+</script>
+</body></html>

@@ -1,0 +1,188 @@
+/* =========================================================================
+   HR Ecosystem — Design tokens
+   Every colour, size, radius, shadow and font is defined here once.
+   Components and screens reference these variables only.
+   ========================================================================= */
+
+:root {
+  /* ---- Typography ---- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Sized for readers aged 50+ (see docs/wireframes/simplification-audit.md).
+     Token names keep their original role; values were enlarged. */
+  --fs-11: 14px;   /* smallest text allowed: overlines, counters */
+  --fs-12: 15px;   /* captions, badges, meta */
+  --fs-13: 16px;   /* secondary text, table cells, labels */
+  --fs-14: 17px;   /* body (base) */
+  --fs-16: 20px;   /* section and card titles */
+  --fs-20: 30px;   /* page titles */
+  --fs-24: 32px;   /* summary numbers, auth headings */
+  --fs-30: 36px;   /* display (rare) */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --lh-tight: 1.25;
+  --lh-normal: 1.55;
+
+  /* ---- Spacing (4px base) ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* ---- Shape ---- */
+  --radius-sm: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-modal: 12px;
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --content-max: 1320px;
+  --control-h: 46px;
+  --control-h-sm: 40px;
+
+  /* ---- Neutrals (slate) ---- */
+  --slate-25:  #FBFCFD;
+  --slate-50:  #F7F8FA;
+  --slate-100: #F0F2F5;
+  --slate-150: #E8EBF0;
+  --slate-200: #DFE3E9;
+  --slate-300: #C9CFD8;
+  --slate-400: #98A1AF;
+  --slate-500: #6B7585;
+  --slate-600: #4F5867;
+  --slate-700: #3A414D;
+  --slate-800: #242A33;
+  --slate-900: #151A21;
+
+  /* ---- Primary (blue) — the single accent ---- */
+  --blue-50:  #EEF4FF;
+  --blue-100: #DCE7FE;
+  --blue-200: #BCD1FD;
+  --blue-500: #3B74EE;
+  --blue-600: #2563EB;
+  --blue-700: #1D4FC4;
+  --blue-800: #1A3F98;
+
+  /* ---- Semantic ---- */
+  --green-50:  #ECFBF3;  --green-600: #0F8A55;  --green-700: #0B6B42;
+  --amber-50:  #FFF8EB;  --amber-600: #B45309;  --amber-700: #92400E;
+  --red-50:    #FEF2F2;  --red-600:   #C8312B;  --red-700:   #A2231E;
+  --violet-50: #F4F1FE;  --violet-600:#6D4BD8;  --violet-700:#5535B5;
+  --teal-50:   #EAF8F8;  --teal-600:  #0F7C7B;
+
+  /* ---- Semantic aliases (light theme) ---- */
+  --bg-app: var(--slate-50);
+  --bg-surface: #FFFFFF;
+  --bg-subtle: var(--slate-50);
+  --bg-muted: var(--slate-100);
+  --bg-hover: var(--slate-100);
+  --bg-selected: var(--blue-50);
+  --bg-sidebar: #FFFFFF;
+  --bg-inverse: var(--slate-900);
+
+  --border: var(--slate-300);
+  --border-strong: var(--slate-300);
+  --border-subtle: var(--slate-150);
+
+  --text: var(--slate-900);
+  --text-secondary: var(--slate-700);
+  --text-muted: var(--slate-600);
+  --text-disabled: var(--slate-400);
+  --text-inverse: #FFFFFF;
+  --text-link: var(--blue-700);
+
+  --primary: var(--blue-600);
+  --primary-hover: var(--blue-700);
+  --primary-subtle: var(--blue-50);
+  --primary-border: var(--blue-200);
+  --primary-text: var(--blue-700);
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.45);
+
+  --success: var(--green-600);  --success-bg: var(--green-50);  --success-text: var(--green-700);
+  --warning: var(--amber-600);  --warning-bg: var(--amber-50);  --warning-text: var(--amber-700);
+  --danger:  var(--red-600);    --danger-bg:  var(--red-50);    --danger-text:  var(--red-700);
+  --info:    var(--blue-600);   --info-bg:    var(--blue-50);   --info-text:    var(--blue-700);
+  --proposed: var(--violet-600);--proposed-bg:var(--violet-50); --proposed-text:var(--violet-700);
+  --neutral-bg: var(--slate-100); --neutral-text: var(--slate-600);
+
+  /* ---- Permission-cell states (editor legend) ---- */
+  --perm-inherit-bg: var(--slate-100);     --perm-inherit-fg: var(--slate-700);
+  --perm-grant-bg:   var(--green-50);      --perm-grant-fg:   var(--green-700);
+  --perm-revoke-bg:  var(--red-50);        --perm-revoke-fg:  var(--red-700);
+  --perm-locked-bg:  repeating-linear-gradient(135deg, var(--slate-100) 0 4px, var(--slate-50) 4px 8px);
+  --perm-locked-fg:  var(--slate-400);
+
+  /* ---- Role identity hues (avatars + role chips only) ---- */
+  --role-superadmin: #3A414D;
+  --role-director:   #2563EB;
+  --role-coo:        #6D4BD8;
+  --role-finance:    #0F7C7B;
+  --role-hr:         #B45309;
+  --role-delegate:   #4F5867;
+
+  /* ---- Elevation: borders first, shadows only on overlays ---- */
+  --shadow-xs: 0 1px 2px rgba(21, 26, 33, 0.05);
+  --shadow-overlay: 0 12px 32px -8px rgba(21, 26, 33, 0.22), 0 2px 6px rgba(21, 26, 33, 0.08);
+  --scrim: rgba(21, 26, 33, 0.42);
+
+  --t-fast: 120ms ease;
+  --t-med: 200ms ease;
+}
+
+/* ---- Dark theme (optional): same tokens, swapped values ---- */
+[data-theme="dark"] {
+  --bg-app: #0F1318;
+  --bg-surface: #161B22;
+  --bg-subtle: #1B2129;
+  --bg-muted: #212833;
+  --bg-hover: #222A35;
+  --bg-selected: #172540;
+  --bg-sidebar: #12171D;
+  --bg-inverse: #F0F2F5;
+
+  --border: #2A323D;
+  --border-strong: #3A4452;
+  --border-subtle: #222934;
+
+  --text: #E9EDF2;
+  --text-secondary: #B3BCC8;
+  --text-muted: #8A94A3;
+  --text-disabled: #5E6877;
+  --text-inverse: #0F1318;
+  --text-link: #8DB1FF;
+
+  --primary: #4C82F7;
+  --primary-hover: #6B98FA;
+  --primary-subtle: #172540;
+  --primary-border: #24407A;
+  --primary-text: #9BBBFF;
+
+  --success-bg: #0F2A1F; --success-text: #5FD39C;
+  --warning-bg: #2E2110; --warning-text: #F2B866;
+  --danger-bg:  #33161A; --danger-text:  #FF8C86;
+  --info-bg:    #172540; --info-text:    #9BBBFF;
+  --proposed-bg:#231C3D; --proposed-text:#B8A5FF;
+  --neutral-bg: #222A35; --neutral-text: #B3BCC8;
+
+  --perm-inherit-bg: #222A35; --perm-inherit-fg: #C9D1DB;
+  --perm-grant-bg:   #0F2A1F; --perm-grant-fg:   #5FD39C;
+  --perm-revoke-bg:  #33161A; --perm-revoke-fg:  #FF8C86;
+  --perm-locked-bg:  repeating-linear-gradient(135deg, #1B2129 0 4px, #161B22 4px 8px);
+  --perm-locked-fg:  #5E6877;
+
+  --shadow-overlay: 0 12px 32px -8px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.4);
+  --scrim: rgba(0, 0, 0, 0.55);
+}
