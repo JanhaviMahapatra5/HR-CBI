@@ -556,7 +556,9 @@
     var list = [];
     try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { list = []; }
     var save = function () { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
-    var me = function () { return localStorage.getItem(NAMEKEY) || ""; };
+    // no name is asked: each browser gets its own hidden id, so people can edit or delete only their own comments
+    var me = function () { var id = localStorage.getItem(NAMEKEY + "-id"); if (!id) { id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem(NAMEKEY + "-id", id); } return id; };
+    var WHO = "Reviewer";
     var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
     var fmt = function (t) { var d = new Date(t); return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }); };
     var filter = "open", activeId = null;
@@ -636,20 +638,17 @@
       var page = pages[current];
       pop.innerHTML = '<header><b>New comment</b><button class="x" title="Close">×</button></header>' +
         '<div class="where">On <b>' + esc(titleOf(page)) + '</b> · ' + esc(info.label) + '</div><div class="body">' +
-        (me() ? "" : '<label for="cmt-name">Your name</label><input id="cmt-name" placeholder="e.g. Sarah from CBI">') +
         '<label for="cmt-text">Your comment</label><textarea id="cmt-text" placeholder="What would you like changed here?"></textarea>' +
         '<div class="row"><button class="cbtn" data-c="cancel">Cancel</button><button class="cbtn p" data-c="post">Post comment</button></div></div>';
       placePop(cx, cy);
-      setTimeout(function () { (pop.querySelector("#cmt-name") || pop.querySelector("#cmt-text")).focus(); }, 30);
+      setTimeout(function () { pop.querySelector("#cmt-text").focus(); }, 30);
       pop.onclick = function (e) {
         var b = e.target.closest("button"); if (!b) return;
         if (b.classList.contains("x") || b.dataset.c === "cancel") { closePop(); return; }
         if (b.dataset.c === "post") {
-          var nameEl = pop.querySelector("#cmt-name");
-          if (nameEl) { if (!nameEl.value.trim()) { nameEl.focus(); nameEl.style.borderColor = "#d64545"; return; } localStorage.setItem(NAMEKEY, nameEl.value.trim()); }
           var txt = pop.querySelector("#cmt-text").value.trim();
           if (!txt) { pop.querySelector("#cmt-text").focus(); pop.querySelector("#cmt-text").style.borderColor = "#d64545"; return; }
-          var c = { id: uid(), page: page.dataset.id, pageNo: current + 1, pageTitle: titleOf(page), x: pt.x, y: pt.y, target: info.label, rect: info.rect, author: me(), text: txt, at: Date.now(), resolved: false, replies: [] };
+          var c = { id: uid(), page: page.dataset.id, pageNo: current + 1, pageTitle: titleOf(page), x: pt.x, y: pt.y, target: info.label, rect: info.rect, author: WHO, owner: me(), text: txt, at: Date.now(), resolved: false, replies: [] };
           list.push(c); save(); setMode(false); closePop(); render(); openThread(c.id); toast("Comment posted. It's saved in this browser.");
         }
       };
@@ -659,7 +658,7 @@
     function numberOf(c) { var n = 0; for (var i = 0; i < list.length; i++) { if (list[i].page === c.page) n++; if (list[i].id === c.id) return n; } return n; }
 
     function msgHtml(m, cid, isRoot) {
-      var mine = m.author && m.author === me();
+      var mine = m.owner ? m.owner === me() : !!(m.author && m.author === localStorage.getItem(NAMEKEY));
       return '<div class="cmt-msg" data-mid="' + m.id + '"><div><span class="who">' + esc(m.author || "Someone") + '</span><span class="when">' + fmt(m.at) + (m.edited ? " · edited" : "") + "</span></div>" +
         '<div class="txt">' + esc(m.text) + "</div>" +
         (mine ? '<div class="acts"><button data-c="edit" data-mid="' + m.id + '">Edit</button><button data-c="del" data-mid="' + m.id + '">' + (isRoot ? "Delete comment" : "Delete reply") + "</button></div>" : "") + "</div>";
@@ -673,17 +672,14 @@
       pop.innerHTML = '<header><span class="cmt-state ' + (c.resolved ? "done" : "open") + '">' + (c.resolved ? "Resolved" : "Open") + "</span><b>Comment " + numberOf(c) + '</b><button class="x" title="Close">×</button></header>' +
         '<div class="where">Screen <b>' + esc(c.pageTitle) + "</b> · " + esc(c.target) + '</div><div class="body">' +
         msgHtml(c, c.id, true) + c.replies.map(function (r) { return msgHtml(r, c.id, false); }).join("") +
-        (me() ? "" : '<label for="cmt-name">Your name</label><input id="cmt-name" placeholder="e.g. Sarah from CBI">') +
         '<label for="cmt-reply">Reply</label><textarea id="cmt-reply" placeholder="Write a reply…" style="min-height:54px"></textarea>' +
         '<div class="row"><button class="cbtn ' + (c.resolved ? "" : "g") + ' left" data-c="resolve">' + (c.resolved ? "Reopen" : "✓ Mark as resolved") + '</button><button class="cbtn p" data-c="reply">Reply</button></div></div>';
       placePop(s.x, s.y);
       pop.onclick = function (e) {
         var b = e.target.closest("button"); if (!b) return;
         if (b.classList.contains("x")) { closePop(); return; }
-        var nameEl = pop.querySelector("#cmt-name");
-        var needName = function () { if (me()) return true; if (nameEl && nameEl.value.trim()) { localStorage.setItem(NAMEKEY, nameEl.value.trim()); return true; } if (nameEl) { nameEl.focus(); nameEl.style.borderColor = "#d64545"; } return false; };
-        if (b.dataset.c === "resolve") { if (!needName()) return; c.resolved = !c.resolved; c.resolvedBy = me(); c.resolvedAt = Date.now(); save(); openThread(c.id); renderPanel(); return; }
-        if (b.dataset.c === "reply") { var t = pop.querySelector("#cmt-reply").value.trim(); if (!t) { pop.querySelector("#cmt-reply").focus(); return; } if (!needName()) return; c.replies.push({ id: uid(), author: me(), text: t, at: Date.now() }); save(); openThread(c.id); renderPanel(); return; }
+        if (b.dataset.c === "resolve") { c.resolved = !c.resolved; c.resolvedBy = me(); c.resolvedAt = Date.now(); save(); openThread(c.id); renderPanel(); return; }
+        if (b.dataset.c === "reply") { var t = pop.querySelector("#cmt-reply").value.trim(); if (!t) { pop.querySelector("#cmt-reply").focus(); return; } c.replies.push({ id: uid(), author: WHO, owner: me(), text: t, at: Date.now() }); save(); openThread(c.id); renderPanel(); return; }
         var mid = b.dataset.mid, m = mid === c.id ? c : c.replies.filter(function (r) { return r.id === mid; })[0];
         if (b.dataset.c === "del") {
           if (!confirm(mid === c.id ? "Delete this comment and its replies?" : "Delete this reply?")) return;
@@ -727,12 +723,11 @@
             return '<div class="item' + (c.resolved ? " resolved" : "") + '" data-id="' + c.id + '"><div class="num">' + numberOf(c) + '</div><div><div class="t">' + esc(c.text.length > 110 ? c.text.slice(0, 107) + "…" : c.text) + '</div><div class="meta">' + esc(c.author || "Someone") + " · " + fmt(c.at) + (c.replies.length ? " · " + c.replies.length + " repl" + (c.replies.length > 1 ? "ies" : "y") : "") + (c.resolved ? " · Resolved" : "") + "</div></div></div>";
           }).join("") + "</div>";
         }).join("") : '<div class="empty">' + (list.length ? "Nothing here with this filter." : "No comments yet.<br><br>Click <b>Comment</b> at the top, then click anywhere on a screen.") + "</div>") +
-        '</div><footer>' + (me() ? "You comment as <b>" + esc(me()) + '</b> · <button class="cmt-link" data-c="rename">change name</button>' : "You'll be asked for your name with your first comment.") + "</footer>";
+        '</div><footer>You can edit or delete only the comments made in this browser.</footer>';
     }
     panel.addEventListener("click", function (e) {
       if (e.target.closest("h2 button")) { panel.classList.remove("on"); return; }
       var f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; renderPanel(); return; }
-      if (e.target.closest('[data-c="rename"]')) { var n = prompt("Your name for comments:", me()); if (n && n.trim()) { localStorage.setItem(NAMEKEY, n.trim()); renderPanel(); } return; }
       var it = e.target.closest(".item"); if (it) openThread(it.dataset.id);
     });
     window.addEventListener("storage", function (e) { if (e.key === KEY) { try { list = JSON.parse(e.newValue || "[]"); } catch (x) {} render(); renderPanel(); } });
