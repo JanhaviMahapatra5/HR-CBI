@@ -179,6 +179,7 @@
   }
   function go(slug, msg) {
     if (bySlug[slug] == null) { toast("This screen isn't part of the prototype yet."); return; }
+    if (bySlug[slug] === current && !msg) { document.getElementById("viewport").scrollTop = 0; toast("You're already on this screen."); return; }
     show(bySlug[slug]);
     if (msg) toast(msg);
   }
@@ -206,7 +207,7 @@
       var app = navItem.closest(".app");
       var map = MENU[app && app.dataset.role] || {};
       var dest = map[labelOf(navItem, true)];
-      if (dest && dest !== page.dataset.id) go(dest); else if (!dest) toast(labelOf(navItem, true) + " isn't shown in this prototype.");
+      if (dest && dest !== page.dataset.id) go(dest); else if (dest) { document.getElementById("viewport").scrollTop = 0; toast("You're already on " + esc(labelOf(navItem, true)) + "."); } else toast(labelOf(navItem, true) + " isn't shown in this prototype.");
       return;
     }
 
@@ -219,6 +220,10 @@
       var spec = (FLOW[page.dataset.id] || {})[labelOf(act)];
       var dec = DECIDE[page.dataset.id + "|" + labelOf(act)];
       if (dec) { var chosen = page.querySelector(".opt.sel"); var txt = chosen ? chosen.textContent.trim() : ""; for (var r = 0; r < dec.length; r++) if (txt.indexOf(dec[r][0]) === 0) { spec = dec[r][1]; break; } }
+      if (page.dataset.id === "new-job-request-review-and-submit" && labelOf(act) === "Submit request") REQ.state = "coo";
+      if (page.dataset.id === "fix-and-resubmit-a-request" && labelOf(act) === "Resubmit request") REQ.state = "coo";
+      if (page.dataset.id === "coo-decision" && labelOf(act) === "Submit decision") REQ.state = /rejected/.test(spec) ? "rejected-coo" : /Sent back/.test(spec) ? "sentback" : "finance";
+      if (page.dataset.id === "finance-approval" && labelOf(act) === "Approve and sign") REQ.state = /rejected/.test(spec) ? "rejected-fin" : /sent it back/.test(spec) ? "sentback" : "hr";
       if (spec) runAction(spec);
       else toast("“" + esc(labelOf(act)) + "” · this action isn't simulated in the prototype.");
       return;
@@ -540,7 +545,64 @@
     cuDraw(p);
   }
 
+  /* --- the Director's request REQ-1046: later screens reflect what happened to it --- */
+  var REQ = { state: "coo" };
+  var REQ_VIEW = {
+    coo: ["b-blue", "In review", "COO decision", "ok", "✓", "Job request <b>REQ-1046</b> was submitted. Next: the COO decides, then Finance approves, then HR checks."],
+    finance: ["b-blue", "In review", "Finance approval", "ok", "✓", "<b>REQ-1046</b> was approved by the COO. Next: Finance approves, then HR checks."],
+    hr: ["b-green", "Approved", "HR check", "ok", "✓", "<b>REQ-1046</b> was approved by the COO and Finance. It is now with HR."],
+    sentback: ["b-amber", "Sent back for changes", "You", "warn", "!", "<b>REQ-1046</b> was sent back to you for changes. After you resubmit, the route starts again at the COO."],
+    "rejected-coo": ["b-red", "Rejected · closed", "—", "err", "✕", "<b>REQ-1046</b> was rejected by the COO and is closed. It did not go to Finance or HR."],
+    "rejected-fin": ["b-red", "Rejected · closed", "—", "err", "✕", "<b>REQ-1046</b> was rejected by Finance and is closed. HR never received it."]
+  };
+  function myRequestsInit(p) {
+    var v = REQ_VIEW[REQ.state] || REQ_VIEW.coo;
+    var banner = p.querySelector(".banner");
+    if (banner) { banner.className = "banner " + v[3]; banner.innerHTML = "<span>" + v[4] + "</span><span>" + v[5] + "</span>"; }
+    p.querySelectorAll("tr").forEach(function (tr) {
+      var c = tr.children; if (!c.length || c[0].textContent.trim() !== "REQ-1046") return;
+      c[4].innerHTML = '<span class="badge ' + v[0] + '">' + v[1] + "</span>"; c[5].textContent = v[2];
+    });
+  }
+  /* --- the Review screen shows what was chosen in the form --- */
+  function fieldValue(page, label) {
+    var f = Array.prototype.filter.call(page.querySelectorAll(".field"), function (x) { var l = x.querySelector("label"); return l && l.textContent.replace("*", "").trim() === label; })[0];
+    if (!f) return null;
+    var sel = f.querySelector("select"); if (sel) return sel.options[sel.selectedIndex].text;
+    var inp = f.querySelector(".input"); return inp ? inp.textContent.trim() : null;
+  }
+  function reviewInit(p) {
+    var p1 = pages[bySlug["new-job-request-position-details"]], p2 = pages[bySlug["new-job-request-budget-and-sca"]];
+    var emp = fieldValue(p1, "Employment type"), hrs = fieldValue(p1, "Hours per week");
+    var vals = { "Job title": fieldValue(p1, "Job title"), "Department": fieldValue(p1, "Department"), "Work location": fieldValue(p1, "Work location"),
+      "Employment type": emp ? emp + (hrs ? ", " + hrs + " hours" : "") : null, "Reports to": fieldValue(p1, "Reports to"), "Positions": fieldValue(p1, "Number of positions"),
+      "Request type": fieldValue(p1, "Request type"), "Funding source": fieldValue(p2, "Funding source"), "Pay basis": fieldValue(p2, "Pay basis") };
+    p.querySelectorAll(".kv").forEach(function (kv) { var k = kv.children[0].textContent.trim(); if (vals[k]) kv.children[1].textContent = vals[k]; });
+  }
+  /* --- "Fill from saved details" --- */
+  var SAVED = {
+    admin: { "Job title": "Administrative Coordinator", "Department": "Operations", "Work location": "Main office, Springfield", "Employment type": "Full-time", "Hours per week": "40", "Reports to": "Robert Kim", "Number of positions": "1", "Request type": "Replacement" },
+    analyst: { "Job title": "Program Analyst", "Department": "Operations", "Work location": "Main office, Springfield", "Employment type": "Full-time", "Hours per week": "40", "Reports to": "Robert Kim", "Number of positions": "1", "Request type": "New position" }
+  };
+  function positionInit(p) {
+    var sel = p.querySelector('select[data-opts="saved"]'), btn = p.querySelector("#fill-form");
+    btn.dataset.local = 1;
+    sel.onchange = function () { btn.classList.toggle("dis", !sel.value); };
+    btn.onclick = function () {
+      var d = SAVED[sel.value]; if (!d) return;
+      p.querySelectorAll(".field").forEach(function (f) {
+        var l = f.querySelector("label"); if (!l) return; var k = l.textContent.replace("*", "").trim(); if (d[k] == null) return;
+        var s = f.querySelector("select"); if (s) { Array.prototype.forEach.call(s.options, function (o, i) { if (o.text === d[k]) s.selectedIndex = i; }); return; }
+        var inp = f.querySelector(".input"); if (inp) inp.textContent = d[k];
+      });
+      toast("Form filled from saved details. Please check each field before you continue.");
+    };
+  }
+
   var SCREEN_INIT = {
+    "my-job-requests": myRequestsInit,
+    "new-job-request-review-and-submit": reviewInit,
+    "new-job-request-position-details": once(positionInit),
     "role-templates": once(rtInit),
     "individual-permissions": once(ipInit),
     "users-and-accounts": function (p) { (p._init ? umDraw : function (q) { q._init = 1; umInit(q); })(p); },
