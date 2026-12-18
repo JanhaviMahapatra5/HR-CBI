@@ -1,0 +1,131 @@
+<section class="page pg05">
+  <style>
+    .pg05 .doc { padding: 32px 41px; }
+    .pg05 .doc h1 { margin-top: 2px; }
+    .pg05 .doc .lead { max-width: none; margin-top: 2px; }
+    .pg05 .sg { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 211px 161px 161px; gap: 8px 9px; margin-top: 15px; }
+    .pg05 .sb { background: #fff; border: 1px solid #e3e8f0; border-radius: 8px; padding: 10px 10px; }
+    .pg05 .sb h3 { font-size: 11.7px; font-weight: 700; margin-bottom: 6px; }
+    .pg05 .sb .ln { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+    .pg05 .sb .badge { font-size: 10.6px; padding: 3px 8px; }
+    .pg05 .b-teal { background: #ccfaf1; color: #115e59; }
+    .pg05 .b-orange { background: #ffecd5; color: #9a3412; }
+    .pg05 .b-dg { background: #fff; color: #4a5873; border: 1px dashed #9aa6ba; }
+  </style>
+  <div class="doc">
+    <div class="kicker">Status labels</div>
+    <h1>Every label a record can show</h1>
+    <p class="lead">Each status is a word plus a colour, never colour alone. Readiness is shown separately from status: a request can be "In review" and "Waiting" at once.</p>
+    <div class="sg">
+      <div class="sb">
+        <h3>Job request</h3>
+        <div class="ln"><span class="badge b-grey">Draft · not submitted</span><span class="badge b-blue">In review</span></div>
+        <div class="ln"><span class="badge b-amber">Sent back for changes</span></div>
+        <div class="ln"><span class="badge b-green">Approved · not posted</span></div>
+        <div class="ln"><span class="badge b-dash">Partially approved · not posted</span></div>
+        <div class="ln"><span class="badge b-red">Rejected · closed</span></div>
+        <div class="ln"><span class="badge b-purple">Job draft prepared · not posted</span></div>
+        <div class="ln"><span class="badge b-teal">Posted</span></div>
+      </div>
+      <div class="sb">
+        <h3>Readiness (separate from status)</h3>
+        <div class="ln"><span class="badge b-green">Ready</span><span class="badge b-amber">Waiting</span></div>
+        <div class="ln"><span class="badge b-red">Blocked · details missing</span></div>
+        <div class="ln"><span class="badge b-dg">Status unknown</span></div>
+      </div>
+      <div class="sb">
+        <h3>When something goes wrong</h3>
+        <div class="ln"><span class="badge b-orange">Conflict · details changed</span></div>
+        <div class="ln"><span class="badge b-red">Denied · wrong role</span></div>
+        <div class="ln"><span class="badge b-grey">Already signed</span></div>
+        <div class="ln"><span class="badge b-dg">Unknown · retry</span></div>
+      </div>
+      <div class="sb">
+        <h3>Finance approval</h3>
+        <div class="ln"><span class="badge b-blue">Waiting for finance approval</span></div>
+        <div class="ln"><span class="badge b-green">Approved and signed</span></div>
+        <div class="ln"><span class="badge b-amber">Sent back for changes</span></div>
+        <div class="ln"><span class="badge b-red">Not approved · closed</span></div>
+      </div>
+      <div class="sb">
+        <h3>Job description</h3>
+        <div class="ln"><span class="badge b-grey">Draft</span><span class="badge b-blue">Wording check</span></div>
+        <div class="ln"><span class="badge b-amber">Changes requested</span></div>
+        <div class="ln"><span class="badge b-green">Approved · version 3</span><span class="badge b-grey">Replaced</span></div>
+      </div>
+
+      <div class="sb">
+        <h3>Posting (per channel)</h3>
+        <div class="ln"><span class="badge b-amber">Waiting · gate not ready</span></div>
+        <div class="ln"><span class="badge b-green">Ready to post</span><span class="badge b-blue">Scheduled</span></div>
+        <div class="ln"><span class="badge b-teal">Posted · confirmed</span></div>
+        <div class="ln"><span class="badge b-dg">Sent · not confirmed</span><span class="badge b-red">No access</span></div>
+      </div>
+      <div class="sb">
+        <h3>Candidate stage</h3>
+        <div class="ln"><span class="badge b-amber">New</span><span class="badge b-grey">Reviewed</span><span class="badge b-blue">Interview</span></div>
+        <div class="ln"><span class="badge b-blue">Decision</span><span class="badge b-purple">Offer</span></div>
+        <div class="ln"><span class="badge b-red">Not selected</span></div>
+      </div>
+      <div class="sb">
+        <h3>Screening evidence</h3>
+        <div class="ln"><span class="badge b-amber">Needs a scorecard</span></div>
+        <div class="ln"><span class="badge b-blue">Evidence received</span></div>
+        <div class="ln"><span class="badge b-green">Evidence current</span></div>
+        <div class="ln"><span class="badge b-orange">Evidence changed · refresh</span></div>
+        <div class="ln"><span class="badge b-dg">Evidence status unavailable</span></div>
+      </div>
+      <div class="sb">
+        <h3>Interview round</h3>
+        <div class="ln"><span class="badge b-blue">Scheduled</span><span class="badge b-green">Interviewed</span></div>
+        <div class="ln"><span class="badge b-grey">Invited but did not interview</span></div>
+        <div class="ln"><span class="badge b-amber">No-show</span><span class="badge b-amber">Declined</span></div>
+        <div class="ln"><span class="badge b-dg">No response</span><span class="badge b-red">Canceled</span></div>
+      </div>
+      <div class="sb">
+        <h3>Feedback per criterion</h3>
+        <div class="ln"><span class="badge b-green">Evidence documented</span></div>
+        <div class="ln"><span class="badge b-amber">Needs clarification</span></div>
+        <div class="ln"><span class="badge b-grey">Evidence not documented</span></div>
+      </div>
+
+      <div class="sb">
+        <h3>Offer</h3>
+        <div class="ln"><span class="badge b-grey">Draft</span><span class="badge b-blue">Locked · in COO review</span></div>
+        <div class="ln"><span class="badge b-green">Approved · not sent</span><span class="badge b-blue">Sent</span></div>
+        <div class="ln"><span class="badge b-blue">Opened</span><span class="badge b-green">Accepted</span></div>
+        <div class="ln"><span class="badge b-grey">Replaced</span></div>
+      </div>
+      <div class="sb">
+        <h3>Final sign-off</h3>
+        <div class="ln"><span class="badge b-blue">Waiting for signatures</span><span class="badge b-amber">Waiting</span></div>
+        <div class="ln"><span class="badge b-blue">Ready to sign</span><span class="badge b-green">Signed · current</span></div>
+        <div class="ln"><span class="badge b-orange">Signed · not current</span></div>
+        <div class="ln"><span class="badge b-red">Blocked · evidence missing</span></div>
+        <div class="ln"><span class="badge b-green">Hire Authorized</span></div>
+      </div>
+      <div class="sb">
+        <h3>Paycom handoff · later scope</h3>
+        <div class="ln"><span class="badge b-grey">Not sent</span><span class="badge b-amber">Needs attention</span></div>
+        <div class="ln"><span class="badge b-orange">Possible match · HR decides</span></div>
+        <div class="ln"><span class="badge b-red">Failed · review before retry</span></div>
+        <div class="ln"><span class="badge b-green">Created in Paycom</span><span class="badge b-green">Onboarded</span></div>
+        <div class="ln"><span class="badge b-green">Payroll-ready</span><span class="badge b-teal">Paid</span></div>
+      </div>
+      <div class="sb">
+        <h3>Delegated task</h3>
+        <div class="ln"><span class="badge b-blue">Assigned</span><span class="badge b-blue">In progress</span></div>
+        <div class="ln"><span class="badge b-amber">Waiting for HR Manager</span></div>
+        <div class="ln"><span class="badge b-amber">Changes requested</span><span class="badge b-green">Completed</span></div>
+        <div class="ln"><span class="badge b-red">Revoked</span></div>
+      </div>
+      <div class="sb">
+        <h3>Access grant</h3>
+        <div class="ln"><span class="badge b-blue">Requested</span></div>
+        <div class="ln"><span class="badge b-amber">Approved · awaiting grant</span></div>
+        <div class="ln"><span class="badge b-green">Granted · verified</span><span class="badge b-amber">Review due</span></div>
+        <div class="ln"><span class="badge b-grey">Expired</span><span class="badge b-red">Revoked · confirmed</span></div>
+      </div>
+    </div>
+  </div>
+</section>

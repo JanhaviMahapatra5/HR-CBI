@@ -1,0 +1,56 @@
+<section class="page pg40" data-step="A">
+  <div class="ctx-src" hidden data-who="Maya Patel · HR Manager" data-from="Any step HR owns" data-to="Delegate does the work, HR accepts">
+    <i class="d-amber">Changes requested → delegate corrects</i>
+    <i class="d-red">Revoked → closed</i>
+  </div>
+  <style>
+    .pg40 .opt { padding: 6px 10px; }
+    .pg40 .field { margin-bottom: 6px; }
+    .pg40 .help { margin-top: 2px; }
+  </style>
+  <div class="stage">
+    <div class="kicker">Alongside the flow · Delegated tasks · HR Manager</div>
+    <h1>Define a task</h1>
+
+    <div class="app" data-user="Maya Patel" data-role="HR Manager" data-ini="MP">
+      <div class="app-body">
+        <nav class="side">
+          <a>Home</a><a>Job requests</a><a>Job descriptions</a><a>Candidates</a><a>Interviews</a><a>Hiring decisions</a><a>Offers</a><a>Sign-offs</a><a>New hires</a><a class="on">Tasks</a>
+        </nav>
+        <div class="main">
+          <div class="head">
+            <div><h2>Define a task</h2><p>Only the HR Manager defines tasks.</p></div>
+          </div>
+          <div class="row-cols">
+            <div class="col">
+              <div class="card">
+                <h3>Category</h3>
+                <div class="opt sel">Prepare request</div>
+                <div class="opt dis"><div>Prepare job-post draft<small>HR Manager only · can't be delegated</small></div></div>
+                <div class="opt">Screening review</div>
+                <div class="opt">Interview feedback</div>
+                <div class="opt" style="margin-bottom:0">Process administration</div>
+              </div>
+              <div class="card">
+                <h3>Task</h3>
+                <div class="field"><label>Title <i class="req">*</i></label><div class="input">Prepare REQ-1047 details</div><div class="help">Up to 100 characters.</div></div>
+                <div class="field"><label>Instructions <i class="req">*</i></label><div class="input area">Collect position details for the HR Assistant replacement; leave budget fields for the Director.</div><div class="help">Up to 600 characters.</div></div>
+                <div class="field" style="margin-bottom:0"><label>Expected output <i class="req">*</i></label><div class="input area">A completed draft request ready for the Director to review and submit.</div><div class="help">Up to 600 characters.</div></div>
+              </div>
+            </div>
+            <div class="col w-300">
+              <div class="card">
+                <h3>Scope and assignee</h3>
+                <div class="field"><label>Scope <i class="req">*</i></label><div class="input dis" style="color:#101b33">REQ-1047 · HR Assistant</div><div class="help">Fixed. The delegate sees only this record.</div></div>
+                <div class="field"><label>Due date (optional)</label><div class="input">6 Jan 2027</div></div>
+                <div class="field"><label>Assign to <i class="req">*</i></label><select class="input sel" data-opts="assign"><option selected>Avery Morgan · Project Manager</option><option>Avery Morgan · Screening Reviewer</option><option>Robert Kim · Interview Panelist</option></select><div class="help">Only people eligible for this category are listed.</div></div>
+                <button class="btn btn-p block" style="margin-top:4px;padding:8px 12px">Assign task</button>
+              </div>
+              <div class="banner err" style="display:block;line-height:1.4;font-size:10px">This assignee is not eligible for the task category. Job-post preparation is HR Manager-only.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,64 @@
+<section class="page pg44" data-step="C" data-id="users-and-accounts">
+  <style>
+    .pg44 table.t td { padding: 6px 8px; }
+    .pg44 .pr { display: flex; align-items: center; gap: 8px; }
+    .pg44 .pr .av { width: 24px; height: 24px; font-size: 8.5px; }
+    .pg44 .pr b { display: block; font-size: 10.6px; }
+    .pg44 .pr span { font-size: 9.3px; color: #5d6b84; }
+    .pg44 .viewas { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 600; }
+    .pg44 .viewas select { width: 250px; }
+  </style>
+  <div class="ctx-src" hidden data-who="Superadmin · Director · authorized managers" data-from="Accounts in the side menu" data-to="Create user, or edit one person's permissions">
+    <i class="d-blue">Superadmin → creates the Director</i>
+    <i class="d-blue">Director → creates subordinate users</i>
+    <i class="d-blue">Authorized managers → create Delegates</i>
+  </div>
+  <div class="stage">
+    <div class="kicker">Alongside the flow · Roles &amp; permissions · User management</div>
+    <h1>Users and accounts</h1>
+
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH" data-viewer-app style="width:1230px">
+      <div class="app-body">
+        <nav class="side">
+          <a data-go="director-home">Home</a><a data-go="my-job-requests">My job requests</a><a class="on">Users and accounts</a><a data-go="role-templates">Role templates</a>
+        </nav>
+        <div class="main">
+          <div class="head">
+            <div><h2>Users and accounts</h2><p>Who has an account, who created it, and which role it holds.</p></div>
+            <div class="right" style="display:flex;gap:10px;align-items:center">
+              <label class="viewas">See this page as
+                <select class="input sel" id="um-viewer">
+                  <option value="superadmin">Account Admin · Superadmin</option>
+                  <option value="director" selected>David Harris · Director</option>
+                  <option value="hr">Maya Patel · HR Manager</option>
+                  <option value="finance">Laura Moreno · Finance Manager</option>
+                  <option value="coo">Emma Clarke · COO</option>
+                </select>
+              </label>
+              <button class="btn btn-p" id="um-create" data-go="create-user">+ Create user</button>
+            </div>
+          </div>
+          <div class="row-cols">
+            <div class="col">
+              <div class="card" style="padding-bottom:6px">
+                <div class="tabs" id="um-tabs" style="margin-bottom:6px"></div>
+                <table class="t">
+                  <thead><tr><th>Person</th><th>Role</th><th>Created by</th><th>Status</th><th>Individual changes</th><th></th></tr></thead>
+                  <tbody id="um-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col w-260">
+              <div class="card">
+                <h3>Who can create whom</h3>
+                <div class="chain" id="um-chain"></div>
+              </div>
+              <div class="card" id="um-you"></div>
+              <div class="note">Each new account starts from its role's default template. Permissions can then be changed for one person, but never beyond the authority of the person making the change.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

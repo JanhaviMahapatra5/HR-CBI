@@ -1,0 +1,63 @@
+<section class="page pg7" data-step="2">
+  <div class="ctx-src" hidden data-who="David Harris · Director" data-from="Sign in" data-to="New job request, or fix a sent-back one">
+    <i class="d-amber">Sent back → fix and resubmit</i>
+    <i class="d-red">Rejected → closed, view only</i>
+  </div>
+  <style>
+    .pg7 .act { background: #fff; border: 1px solid #e3e8f0; border-left: 4px solid #f2a516; border-radius: 6px; padding: 12px 16px; display: flex; align-items: center; margin-bottom: 10px; }
+    .pg7 .act .k { font-size: 9.5px; letter-spacing: .12em; color: #a04d00; font-weight: 800; }
+    .pg7 .act .t { font-size: 13px; font-weight: 700; margin: 3px 0; display: flex; align-items: center; gap: 6px; }
+    .pg7 .cnt { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .pg7 .cnt .c { background: #fff; border: 1px solid #e3e8f0; border-radius: 6px; padding: 9px 14px; display: flex; align-items: center; gap: 22px; }
+    .pg7 .cnt .c b { font-size: 22px; font-weight: 800; width: 12px; }
+    .pg7 .cnt .badge { font-size: 10.5px; padding: 4px 9px; }
+    .pg7 table.t td { padding: 11px 8px; font-size: 11px; }
+    .pg7 table.t th { font-size: 10px; }
+  </style>
+  <div class="stage">
+    <div class="kicker">Step 2 · Create job request · Director</div>
+    <h1>Director home</h1>
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH">
+      <div class="app-body">
+        <nav class="side" style="width:175px">
+          <a class="on">Home</a><a>My job requests</a><a>New job request</a><a>Hire approvals</a>
+        </nav>
+        <div class="main" style="padding:16px 22px">
+          <div class="head" style="margin-bottom:12px">
+            <div><h2 style="font-size:19px">Welcome, David</h2><p style="font-size:11.5px">Operations department</p></div>
+          </div>
+          <div class="act">
+            <div>
+              <div class="k">NEEDS YOUR ACTION · 1</div>
+              <div class="t">REQ-1040 · Program Analyst <span class="badge b-amber">Sent back for changes</span></div>
+              <div class="small muted">Emma Clarke, COO, 12 Dec: "Confirm hours per week."</div>
+            </div>
+            <button class="btn btn-p" style="margin-left:auto;font-size:12px;padding:9px 16px">Fix and resubmit</button>
+          </div>
+          <div class="cnt">
+            <div class="c"><b>1</b><span class="badge b-grey">Draft · not submitted</span></div>
+            <div class="c"><b>2</b><span class="badge b-blue">In review</span></div>
+            <div class="c"><b>1</b><span class="badge b-amber">Sent back for changes</span></div>
+            <div class="c"><b>1</b><span class="badge b-green">Approved · not posted</span></div>
+            <div class="c"><b>0</b><span class="badge b-dash">Partially approved · not posted</span></div>
+            <div class="c"><b>1</b><span class="badge b-red">Rejected · closed</span></div>
+          </div>
+          <div style="display:flex;align-items:center;margin-bottom:9px">
+            <span class="small muted" style="font-size:10.5px">Counts are requests, not positions. Select a count to filter My job requests.</span>
+            <button class="btn" style="margin-left:auto;font-size:12px;padding:8px 14px">+ Create job request</button>
+          </div>
+          <div class="card" style="padding:12px 16px">
+            <h3 style="font-size:13px">Recent job requests <a href="#" onclick="return false" style="font-size:11px">See all</a></h3>
+            <table class="t">
+              <tr><th style="width:12%">Request</th><th style="width:29%">Job title</th><th style="width:28%">Status</th><th>Who acts next</th><th></th></tr>
+              <tr><td>REQ-1046</td><td>Administrative Coordinator</td><td><span class="badge b-blue">In review</span></td><td>COO decision</td><td><a href="#" onclick="return false">View</a></td></tr>
+              <tr><td>REQ-1044</td><td>HR Assistant</td><td><span class="badge b-grey">Draft · not submitted</span></td><td><b>You</b></td><td><a href="#" onclick="return false">Continue</a></td></tr>
+              <tr class="hl"><td>REQ-1040</td><td>Program Analyst</td><td><span class="badge b-amber">Sent back for changes</span></td><td><b>You</b></td><td><a href="#" onclick="return false">Fix</a></td></tr>
+              <tr><td>REQ-1031</td><td>Events Intern</td><td><span class="badge b-red">Rejected · closed</span></td><td>— closed</td><td><a href="#" onclick="return false">View</a></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

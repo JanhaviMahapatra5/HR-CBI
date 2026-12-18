@@ -1,0 +1,63 @@
+<section class="page pg9" data-step="2">
+  <div class="ctx-src" hidden data-who="David Harris · Director" data-from="Step 1 · Position" data-to="Step 3 · Review and submit">
+    <i class="d-grey">Back → Step 1</i>
+  </div>
+  <style>
+    .pg9 .field { margin-bottom: 8px; }
+    .pg9 .field > label { margin-bottom: 3px; }
+    .pg9 .input { min-height: 29px; padding: 5px 9px; }
+    .pg9 .grid2 { column-gap: 14px; }
+    .pg9 .stepper { padding: 8px 13px; margin-bottom: 9px; }
+    .pg9 .card { padding: 11px 14px; margin-bottom: 9px; }
+    .pg9 .card h3 { font-size: 12.5px; margin-bottom: 6px; }
+    .pg9 .yn { display: flex; gap: 6px; }
+    .pg9 .yn .opt { margin: 0; padding: 5px 10px; }
+  </style>
+  <div class="stage">
+    <div class="kicker">Step 2 · Create job request · Director</div>
+    <h1>New job request · Budget and SCA</h1>
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH" style="width:1020px;height:660px">
+      <div class="app-body">
+        <nav class="side" style="width:160px">
+          <a>Home</a><a>My job requests</a><a class="on">New job request</a><a>Hire approvals</a>
+        </nav>
+        <div class="main" style="padding:12px 18px">
+          <div class="head" style="margin-bottom:7px">
+            <div><h2>New job request</h2><p>Position Authorization Form · fields marked * are required.</p></div>
+          </div>
+          <div class="stepper">
+            <div class="s done"><i></i>Position</div><div class="ln"></div>
+            <div class="s now"><i>2</i>Budget</div><div class="ln"></div>
+            <div class="s"><i>3</i>Review and submit</div>
+          </div>
+          <div class="card">
+            <h3>Budget</h3>
+            <div class="grid2">
+              <div class="field"><label>Funding source <i class="req">*</i></label><select class="input sel" data-opts="fund"><option selected>Operating budget</option><option>State grant — Community Services Block</option><option>Federal grant — Family Support</option><option>Capital projects reserve</option></select></div>
+              <div class="field"><label>GL code <i class="req">*</i></label><div class="input">6100-OPS-210</div></div>
+              <div class="field"><label>Pay range from (per year) <i class="req">*</i></label><div class="input">$52,000</div></div>
+              <div class="field"><label>Pay range to (per year) <i class="req">*</i></label><div class="input">$60,000</div></div>
+              <div class="field" style="margin-bottom:0"><label>Pay basis <i class="req">*</i></label><select class="input sel" data-opts="basis"><option selected>Annual salary</option><option>Hourly rate</option></select></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Service Contract Act (SCA)</h3>
+            <div class="grid2">
+              <div class="field" style="margin-bottom:0"><label>Is this position covered by the SCA? <i class="req">*</i></label>
+                <div class="yn"><span class="opt">Yes</span><span class="opt sel">No</span></div></div>
+              <div class="field" style="margin-bottom:0"><label>SCA wage floor (per hour)</label><div class="input dis ph">Required only if covered</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Attachments</h3>
+            <label class="lbl">Budget approval document <span class="muted" style="font-weight:400">(optional)</span></label>
+            <div class="drop" style="text-align:left;padding:7px 10px;color:#8a95a8">Choose a file · PDF, PNG or JPG, up to 10 MB</div>
+            <div class="help" style="margin-bottom:6px">Optional. Finance will attach the final budget document.</div>
+            <div class="note">🔒 Funding, GL code and approval evidence stay private. They are never shown on the public job posting.</div>
+          </div>
+          <div class="actions" style="margin-top:0"><button class="btn">Back</button><button class="btn">Save draft</button><button class="btn btn-p">Next: Review</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

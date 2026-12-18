@@ -1,0 +1,48 @@
+<section class="page pg11" data-step="2">
+  <div class="ctx-src" hidden data-who="David Harris · Director" data-from="Submit request" data-to="Any request's detail page">
+    <i class="d-amber">Sent back → fix</i>
+    <i class="d-red">Rejected → view only</i>
+  </div>
+  <style>
+    .pg11 .chips { display: flex; gap: 7px; margin-bottom: 10px; }
+    .pg11 .chips span { border: 1px solid #c9d1de; background: #fff; border-radius: 14px; padding: 5px 12px; font-size: 11px; font-weight: 600; }
+    .pg11 .chips span.on { background: #1f48c9; border-color: #1f48c9; color: #fff; }
+    .pg11 .sort { border: 1px solid #c9d1de; border-radius: 5px; padding: 5px 10px; font-size: 10.5px; display: inline-flex; gap: 6px; align-items: center; }
+    .pg11 .sort::after { content: "▾"; color: #5d6b84; }
+    .pg11 table.t td { padding: 9px 8px; font-size: 11px; }
+    .pg11 table.t th { font-size: 10px; }
+  </style>
+  <div class="stage">
+    <div class="kicker">Step 2 · Create job request · Director</div>
+    <h1>My job requests</h1>
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH" style="height:600px">
+      <div class="app-body">
+        <nav class="side" style="width:175px">
+          <a>Home</a><a class="on">My job requests</a><a>New job request</a><a>Hire approvals</a>
+        </nav>
+        <div class="main" style="padding:16px 22px">
+          <div class="head" style="margin-bottom:10px;align-items:center">
+            <div><h2 style="font-size:19px">My job requests</h2></div>
+            <button class="btn btn-p right" style="font-size:12px;padding:8px 16px">New job request</button>
+          </div>
+          <div class="banner ok" style="font-size:11.5px"><span>✓</span><span>Job request <b>REQ-1046</b> was submitted. Next: the COO decides, then Finance approves, then HR checks.</span></div>
+          <div class="chips">
+            <span class="on">All (6)</span><span>Draft (1)</span><span>In review (2)</span><span>Sent back (1)</span><span>Approved (1)</span><span>Partially approved (0)</span><span>Rejected · closed (1)</span>
+          </div>
+          <div class="card" style="padding:10px 16px">
+            <div style="display:flex;justify-content:flex-end;margin-bottom:4px"><label class="sort" style="display:flex;align-items:center;gap:6px">Sort by: <select class="input sel" style="min-height:24px;padding:3px 24px 3px 6px;font-size:10px"><option selected>Submitted date</option><option>Job title</option><option>Status</option></select></label></div>
+            <table class="t">
+              <tr><th style="width:10%">Request</th><th style="width:20%">Job title</th><th style="width:14%">Department</th><th style="width:12%">Submitted</th><th style="width:19%">Status</th><th>Who acts next</th><th></th></tr>
+              <tr><td>REQ-1046</td><td>Administrative Coordinator</td><td>Operations</td><td>17 Dec 2026</td><td><span class="badge b-blue">In review</span></td><td>COO decision</td><td><a href="#" onclick="return false">View</a></td></tr>
+              <tr><td>REQ-1045</td><td>Facilities Lead</td><td>Operations</td><td>13 Dec 2026</td><td><span class="badge b-blue">In review</span></td><td>COO · Emma Clarke</td><td><a href="#" onclick="return false">View</a></td></tr>
+              <tr><td>REQ-1044</td><td>HR Assistant</td><td>Human Resources</td><td>—</td><td><span class="badge b-grey">Draft · not submitted</span></td><td><b>You</b></td><td><a href="#" onclick="return false">Continue</a></td></tr>
+              <tr class="hl"><td>REQ-1040</td><td>Program Analyst</td><td>Operations</td><td>10 Dec 2026</td><td><span class="badge b-amber">Sent back for changes</span></td><td><b>You</b></td><td><a href="#" onclick="return false">Fix</a></td></tr>
+              <tr><td>REQ-1036</td><td>Driver</td><td>Operations</td><td>8 Dec 2026</td><td><span class="badge b-green">Approved · not posted</span></td><td>HR · job description</td><td><a href="#" onclick="return false">View</a></td></tr>
+              <tr><td>REQ-1031</td><td>Events Intern</td><td>Operations</td><td>2 Dec 2026</td><td><span class="badge b-red">Rejected · closed</span></td><td>— closed</td><td><a href="#" onclick="return false">View</a></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

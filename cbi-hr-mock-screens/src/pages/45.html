@@ -1,0 +1,76 @@
+<section class="page pg45" data-step="C" data-id="create-user">
+  <style>
+    .pg45 .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+    .pg45 .plist { columns: 2; column-gap: 14px; font-size: 9.8px; }
+    .pg45 .plist div { break-inside: avoid; padding: 2px 0; border-bottom: 1px solid #f0f2f6; }
+    .pg45 .plist b { font-weight: 600; }
+    .pg45 .plist span { color: #5d6b84; }
+  </style>
+  <div class="ctx-src" hidden data-who="Superadmin · Director · authorized managers" data-from="Users and accounts → Create user" data-to="Invitation sent; account starts from the role template">
+    <i class="d-red">Role above your authority → not offered</i>
+    <i class="d-amber">Delegate → needs who they act for and a scope</i>
+  </div>
+  <div class="stage">
+    <div class="kicker">Alongside the flow · Roles &amp; permissions · User management</div>
+    <h1>Create user</h1>
+
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH" data-viewer-app style="width:1230px">
+      <div class="app-body">
+        <nav class="side">
+          <a data-go="director-home">Home</a><a data-go="my-job-requests">My job requests</a><a class="on" data-go="users-and-accounts">Users and accounts</a><a data-go="role-templates">Role templates</a>
+        </nav>
+        <div class="main">
+          <div class="head">
+            <div><h2>Create a user</h2><p id="cu-by">Created by David Harris, Director · the account is invited by email</p></div>
+            <span class="badge b-grey">Draft · not sent</span>
+          </div>
+          <div class="row-cols">
+            <div class="col">
+              <div class="card">
+                <h3>Role</h3>
+                <div class="field"><label>Role <i class="req">*</i></label>
+                  <select class="input sel" id="cu-role">
+                    <option value="director">Director</option>
+                    <option value="coo">COO</option>
+                    <option value="finance">Finance Manager</option>
+                    <option value="hr">HR Manager</option>
+                    <option value="hiring">Hiring Manager</option>
+                    <option value="publisher">HR Publisher</option>
+                    <option value="delegate">Delegate</option>
+                  </select>
+                  <div class="help" id="cu-role-help">You can create only the roles below yours. Others are shown but can't be chosen.</div>
+                </div>
+              </div>
+              <div class="card">
+                <h3>Details</h3>
+                <div class="two">
+                  <div class="field"><label>First name <i class="req">*</i></label><div class="input" contenteditable="true">Jamie</div></div>
+                  <div class="field"><label>Last name <i class="req">*</i></label><div class="input" contenteditable="true">Rivera</div></div>
+                  <div class="field"><label>Work email <i class="req">*</i></label><div class="input" contenteditable="true">jamie.rivera@cbi.org</div></div>
+                  <div class="field"><label>Department <i class="req">*</i></label>
+                    <select class="input sel"><option selected>Operations</option><option>Finance</option><option>Human Resources</option><option>Executive Office</option><option>Program Services</option><option>IT &amp; Platform</option></select></div>
+                </div>
+                <div class="two" id="cu-deleg">
+                  <div class="field"><label>Acts for <i class="req">*</i></label>
+                    <select class="input sel" id="cu-actsfor"><option>Maya Patel · HR Manager</option><option>Laura Moreno · Finance Manager</option><option>Emma Clarke · COO</option></select></div>
+                  <div class="field"><label>Scope <i class="req">*</i></label><div class="input" contenteditable="true">Assigned screening and request-preparation tasks</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="col" style="flex:1.05">
+              <div class="card">
+                <h3>Starting permissions <span class="right muted" id="cu-count"></span></h3>
+                <div class="help" style="margin:-3px 0 6px" id="cu-tpl-note">From the role's default template. You can change them for this person after the account is created.</div>
+                <div class="plist" id="cu-perms"></div>
+              </div>
+              <div class="card">
+                <div class="check"><span class="cb on"></span>Send the invitation email now</div>
+                <div class="actions"><button class="btn" data-go="users-and-accounts">Cancel</button><button class="btn btn-p" id="cu-send">Create and send invitation</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

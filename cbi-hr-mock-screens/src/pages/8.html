@@ -1,0 +1,61 @@
+<section class="page pg8" data-step="2">
+  <div class="ctx-src" hidden data-who="David Harris · Director" data-from="Home → Create job request" data-to="Step 2 · Budget">
+    <i class="d-grey">Save draft → stays a draft</i>
+  </div>
+  <style>
+    .pg8 .field { margin-bottom: 8px; }
+    .pg8 .field > label { margin-bottom: 2px; }
+    .pg8 .input { min-height: 28px; padding: 5px 9px; }
+    .pg8 .grid2 { column-gap: 14px; }
+    .pg8 .route { background: #e7edfc; border-radius: 5px; padding: 7px 10px; font-size: 10px; color: #1f48c9; display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+    .pg8 .stepper { padding: 7px 13px; margin-bottom: 8px; }
+    .pg8 .card { padding: 11px 14px; }
+  </style>
+  <div class="stage">
+    <div class="kicker">Step 2 · Create job request · Director</div>
+    <h1>New job request · Position details</h1>
+    <div class="app" data-user="David Harris" data-role="Director" data-ini="DH" style="width:1000px;height:660px">
+      <div class="app-body">
+        <nav class="side" style="width:160px">
+          <a>Home</a><a>My job requests</a><a class="on">New job request</a><a>Hire approvals</a>
+        </nav>
+        <div class="main" style="padding:12px 18px">
+          <div class="head" style="margin-bottom:7px">
+            <div><h2>New job request</h2><p>Position Authorization Form · fields marked * are required.</p></div>
+          </div>
+          <div class="stepper">
+            <div class="s now"><i>1</i>Position</div><div class="ln"></div>
+            <div class="s"><i>2</i>Budget</div><div class="ln"></div>
+            <div class="s"><i>3</i>Review and submit</div>
+          </div>
+          <div class="card" style="margin-bottom:8px">
+            <h3 style="margin-bottom:4px">Fill from saved details <span class="muted" style="font-weight:400;font-size:10px;margin-left:-4px">(optional)</span></h3>
+            <label class="lbl">Saved details</label>
+            <div style="display:flex;gap:8px"><select class="input sel" data-opts="saved" style="flex:1"><option value="" selected>Choose saved details…</option></select><button class="btn dis">Fill form</button></div>
+            <div class="help">Nothing is filled in until you choose saved details.</div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:5px">Position details</h3>
+            <div class="grid2">
+              <div class="field"><label>Job title <i class="req">*</i></label><div class="input">Administrative Coordinator</div></div>
+              <div class="field"><label>Department <i class="req">*</i></label><select class="input sel" data-opts="dept"><option selected>Operations</option><option>Finance</option><option>Human Resources</option><option>Executive Office</option><option>Program Services</option><option>IT &amp; Platform</option></select></div>
+              <div class="field"><label>Work location <i class="req">*</i></label><select class="input sel" data-opts="loc"><option selected>Main office, Springfield</option><option>Remote</option></select></div>
+              <div class="field"><label>Employment type <i class="req">*</i></label><select class="input sel" data-opts="emp"><option selected>Full-time</option><option>Part-time</option></select></div>
+              <div class="field"><label>Hours per week <i class="req">*</i></label><div class="input">40</div></div>
+              <div class="field"><label>Reports to <i class="req">*</i></label><select class="input sel" data-opts="reports"><option selected>Robert Kim</option><option>David Harris</option><option>Emma Clarke</option><option>Laura Moreno</option><option>Maya Patel</option></select></div>
+              <div class="field"><label>Number of positions <i class="req">*</i></label><div class="input">1</div></div>
+              <div class="field"><label>Request type <i class="req">*</i></label><select class="input sel" data-opts="rtype"><option>New position</option><option selected>Replacement</option></select></div>
+            </div>
+            <div class="field"><label>Reason for this request <i class="req">*</i></label><div class="input area" style="min-height:38px">Replacement after a retirement in the front office.</div></div>
+            <div class="route"><span><b>Review route for Replacement:</b> the COO decides, then Finance approves and signs, then HR checks the request.</span> <span class="badge b-amber" style="font-size:9px">Proposed · CBI to confirm</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+            <div class="check"><span class="cb"></span>Save these details for next time</div>
+            <span class="muted small" style="margin-left:auto">Draft saved automatically at 2:14 PM</span>
+            <button class="btn">Save draft</button><button class="btn btn-p">Next: Budget</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

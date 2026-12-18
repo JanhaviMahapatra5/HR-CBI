@@ -1,0 +1,45 @@
+<section class="page pg13" data-step="3">
+  <style>
+    .pg13 .seg { display: flex; gap: 8px; margin-bottom: 12px; }
+    .pg13 .seg span { border: 1px solid #c9d1de; border-radius: 16px; padding: 6px 13px; font-size: 11px; font-weight: 600; background: #fff; }
+    .pg13 .seg span.on { background: #1f48c9; border-color: #1f48c9; color: #fff; }
+    .pg13 table.t td { padding: 9px 8px; font-size: 11px; }
+    .pg13 table.t th { font-size: 10px; padding-bottom: 8px; }
+    .pg13 .notes { display: flex; gap: 14px; margin-top: 12px; }
+    .pg13 .notes .note { flex: 1; font-size: 10.5px; padding: 10px 12px; }
+  </style>
+  <div class="ctx-src" hidden data-who="Emma Clarke · COO" data-from="Director submits" data-to="Decision on one request">
+    <i class="d-amber">Waiting → a check is pending</i>
+    <i class="d-red">Blocked → details missing</i>
+  </div>
+  <div class="stage">
+    <div class="kicker">Step 3 · COO decision · COO</div>
+    <h1>COO approvals</h1>
+
+    <div class="app" data-user="Emma Clarke" data-role="COO" data-ini="EC" style="height:470px">
+      <div class="app-body">
+        <nav class="side" style="width:175px">
+          <a>Home</a><a class="on">Approvals <span class="count">3</span></a><a>Offers to review</a><a>Offer signatures</a>
+        </nav>
+        <div class="main">
+          <div class="head">
+            <div><h2>Job requests to decide</h2><p>New requests come straight from the Director. Finance approves after you, then HR checks.</p></div>
+          </div>
+          <div class="seg"><span class="on">Waiting for me (3)</span><span>Completed</span></div>
+          <div class="card" style="padding:14px 16px 6px">
+            <table class="t">
+              <tr><th>Request</th><th>Job title</th><th>Department</th><th>Requested by</th><th>Received</th><th>Checks</th><th>Readiness</th><th></th></tr>
+              <tr class="hl"><td>REQ-1046</td><td>Administrative Coordinator</td><td>Operations</td><td>David Harris</td><td>17 Dec 2026</td><td>Details ✓</td><td><span class="badge b-green">Ready</span></td><td style="text-align:right"><button class="btn btn-p">Review</button></td></tr>
+              <tr><td>REQ-1045</td><td>Facilities Lead</td><td>Operations</td><td>David Harris</td><td>13 Dec 2026</td><td>Details ✓</td><td><span class="badge b-amber">Waiting · Finance</span></td><td style="text-align:right"><button class="btn">Review</button></td></tr>
+              <tr><td>REQ-1043</td><td>Accounts Clerk</td><td>Finance</td><td>Laura Moreno</td><td>12 Dec 2026</td><td>Details …</td><td><span class="badge b-red">Blocked · details missing</span></td><td style="text-align:right"><button class="btn">Review</button></td></tr>
+            </table>
+          </div>
+          <div class="notes">
+            <div class="note"><b>Waiting</b> means a handoff is pending. <b>Blocked</b> means something needed is missing.</div>
+            <div class="note"><b>Status unknown</b> is never shown as zero or all clear. Retry to check again.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

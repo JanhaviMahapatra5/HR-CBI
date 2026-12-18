@@ -1,0 +1,57 @@
+<section class="page pg03">
+  <style>
+    .pg03 .jr { display: grid; grid-template-columns: repeat(8, 1fr); gap: 11px; margin-top: 23px; }
+    .pg03 .jr + .jr { margin-top: 11px; }
+    .pg03 .jc { background: #fff; border: 1px solid #e3e8f0; border-radius: 8px; height: 172px; padding: 14px 12px; }
+    .pg03 .jc.later { background: #fdf8ea; border-color: #f3ead2; }
+    .pg03 .jc .n { width: 21px; height: 21px; border-radius: 50%; background: #0f2147; color: #fff; font-size: 9.5px; font-weight: 700; display: inline-grid; place-items: center; }
+    .pg03 .jc.later .n { background: #c2570c; }
+    .pg03 .jc .ls { display: inline-block; font-size: 7.5px; font-weight: 800; letter-spacing: .1em; color: #8a5a00; background: #fdf1cf; padding: 2px 5px; border-radius: 3px; margin-left: 6px; vertical-align: 5px; }
+    .pg03 .jc b { display: block; font-size: 12.7px; font-weight: 700; margin-top: 8px; line-height: 1.2; }
+    .pg03 .jc .who { display: block; font-size: 10.6px; font-weight: 600; color: #1f48c9; margin-top: 2px; line-height: 1.3; }
+    .pg03 .jc p { font-size: 10.4px; color: #4a5873; margin-top: 7px; line-height: 1.4; }
+    .pg03 .outs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1.25fr; gap: 13px; margin-top: 28px; }
+    .pg03 .ob { background: #fff; border: 1px solid #e3e8f0; border-radius: 8px; padding: 12px 12px; min-height: 122px; }
+    .pg03 .ob .badge { font-size: 10.5px; padding: 3px 9px; }
+    .pg03 .ob p { font-size: 10.5px; color: #4a5873; line-height: 1.45; margin-top: 9px; }
+    .pg03 .ob.alg { background: #f5f7fa; }
+    .pg03 .ob.alg h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .pg03 .ob.alg div { font-size: 10.5px; color: #26324a; line-height: 1.45; margin-bottom: 2px; }
+  </style>
+  <div class="doc">
+    <div class="kicker">The journey</div>
+    <h1>One request, from intake to Paycom</h1>
+    <p class="lead">15 steps in order, plus three things that run alongside. Each later page highlights its step in the left rail.</p>
+    <div class="jr">
+      <div class="jc"><span class="n">1</span><b>Sign in</b><span class="who">Everyone</span><p>Work account + emailed code</p></div>
+      <div class="jc"><span class="n">2</span><b>Create job request</b><span class="who">Director</span><p>3-step form (PAF), submitted</p></div>
+      <div class="jc"><span class="n">3</span><b>COO decision</b><span class="who">COO</span><p>Approve all / some, send back, reject</p></div>
+      <div class="jc"><span class="n">4</span><b>Finance approval</b><span class="who">Finance Manager</span><p>GL code, budget document, signature</p></div>
+      <div class="jc"><span class="n">5</span><b>HR check</b><span class="who">HR Manager</span><p>Request checked after the COO and Finance approve</p></div>
+      <div class="jc"><span class="n">6</span><b>Job description</b><span class="who">HR Manager · Hiring Mgr</span><p>Exact version approved</p></div>
+      <div class="jc"><span class="n">7</span><b>Publish job</b><span class="who">HR Publisher</span><p>Posted on permitted channels</p></div>
+      <div class="jc"><span class="n">8</span><b>Apply online</b><span class="who">Candidate</span><p>Application received</p></div>
+    </div>
+    <div class="jr">
+      <div class="jc"><span class="n">9</span><b>Screen applicants</b><span class="who">HR Manager</span><p>Evidence reviewed, stage set</p></div>
+      <div class="jc"><span class="n">10</span><b>Interviews</b><span class="who">HR · Interviewers</span><p>Rounds recorded, feedback in</p></div>
+      <div class="jc"><span class="n">11</span><b>Hiring decision</b><span class="who">HR Manager → Director</span><p>Hire approved or not, with reason</p></div>
+      <div class="jc"><span class="n">12</span><b>Offer</b><span class="who">HR Manager · COO</span><p>Locked, approved, sent, accepted</p></div>
+      <div class="jc"><span class="n">13</span><b>Final sign-off</b><span class="who">COO · Finance · HR</span><p>Offer signed → Hire Authorized</p></div>
+      <div class="jc later"><span class="n">14</span><span class="ls">LATER SCOPE</span><b>Paycom handoff</b><span class="who">HR · later scope</span><p>Paycom employee ID recorded</p></div>
+      <div class="jc later"><span class="n">15</span><b>Onboarding &amp; payroll</b><span class="who">New hire · Payroll</span><p>In Paycom, not CBI</p></div>
+    </div>
+    <div class="outs">
+      <div class="ob"><span class="badge b-amber">Sent back for changes</span><p>Returns to the person who prepared it; they correct and resend. The route runs again.</p></div>
+      <div class="ob"><span class="badge b-red">Rejected · closed</span><p>An outcome, never a step toward approval. It cannot be corrected or resent.</p></div>
+      <div class="ob"><span class="badge b-dash">Partially approved</span><p>Only the approved positions go forward. Deferred positions are not approved and not rejected.</p></div>
+      <div class="ob"><span class="badge b-amber" style="background:#fde8d7;color:#9a3d0a">Conflict · details changed</span><p>If a record changes while open, the reviewer refreshes and reviews the new version first.</p></div>
+      <div class="ob alg">
+        <h4>Alongside the flow</h4>
+        <div><b>A · Delegated tasks</b>: the HR Manager assigns scoped tasks to a Delegate and accepts or returns the work.</div>
+        <div><b>B · Access requests</b>: named, time-limited access per channel or task, never self-approved.</div>
+        <div><b>C · Roles &amp; permissions</b>: who holds each role and what it can do; the approval order never changes.</div>
+      </div>
+    </div>
+  </div>
+</section>

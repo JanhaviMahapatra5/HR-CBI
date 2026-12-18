@@ -1,0 +1,128 @@
+<section class="page pg43" data-step="C">
+  <style>
+    .pg43 .fixed { background: #fff; border: 1px solid #e3e8f0; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .pg43 .fixed .lock { font-size: 10.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .pg43 .flow { display: flex; align-items: center; gap: 4px; font-size: 9.5px; color: #4a5873; flex-wrap: nowrap; }
+    .pg43 .flow .c { background: #f0f3f8; border-radius: 3px; padding: 2px 6px; white-space: nowrap; }
+    .pg43 .flow .c.hl { background: #e7edfc; color: #1f48c9; font-weight: 700; }
+    .pg43 .flow i { color: #9aa6ba; font-style: normal; }
+    .pg43 .roles { width: 232px; flex-shrink: 0; padding: 11px 8px; }
+    .pg43 .roles h3 { padding-left: 5px; }
+    .pg43 .role { display: flex; align-items: center; gap: 8px; padding: 6px 7px; border-radius: 5px; margin-bottom: 1px; border: 1px solid transparent; }
+    .pg43 .role .av { width: 24px; height: 24px; font-size: 8.5px; }
+    .pg43 .role b { display: block; font-size: 10.8px; }
+    .pg43 .role span { font-size: 9.3px; color: #5d6b84; }
+    .pg43 .role.sel { background: #eef3ff; border-color: #b9c9f3; }
+    .pg43 .role .cnt { margin-left: auto; font-size: 9px; color: #5d6b84; }
+    .pg43 .roles .foot { font-size: 9.3px; color: #5d6b84; padding: 7px 7px 0; border-top: 1px solid #edf0f5; margin-top: 4px; line-height: 1.4; }
+    .pg43 .who { display: flex; align-items: center; gap: 10px; }
+    .pg43 .who .av { width: 32px; height: 32px; font-size: 10.5px; }
+    .pg43 .who b { font-size: 13px; display: block; }
+    .pg43 .who span { font-size: 9.8px; color: #5d6b84; }
+    .pg43 .who .btn { margin-left: auto; }
+    .pg43 .steps { margin-top: 8px; padding-top: 8px; border-top: 1px solid #edf0f5; display: flex; align-items: center; gap: 6px; font-size: 10px; color: #4a5873; }
+    .pg43 .steps .s { background: #f0f3f8; border-radius: 3px; padding: 2px 7px; color: #101b33; font-weight: 600; white-space: nowrap; }
+    .pg43 table.t td { padding: 5px 8px; }
+    .pg43 td.area { font-weight: 700; width: 110px; }
+    .pg43 td.perm small { color: #7a869b; font-size: 9.3px; }
+    .pg43 td.ck { width: 70px; text-align: center; }
+    .pg43 tr.chg td { background: #fffbea; }
+    .pg43 .tag { font-size: 8.8px; font-weight: 600; border-radius: 8px; padding: 1px 6px; white-space: nowrap; background: #fdf1cf; color: #7a5300; margin-left: 6px; }
+    .pg43 .rule { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px solid #f0f2f6; }
+    .pg43 .rule:last-child { border-bottom: 0; }
+    .pg43 .rule b { font-size: 10.3px; font-weight: 600; display: block; }
+    .pg43 .rule div span { font-size: 9.2px; color: #5d6b84; display: block; }
+  </style>
+  <div class="ctx-src" hidden data-who="Account administrator" data-from="Director approves a role change" data-to="New person or permissions take effect">
+    <i class="d-red">Approval order → cannot change</i>
+    <i class="d-amber">Self-change → blocked</i>
+  </div>
+  <div class="stage">
+    <div class="kicker">Alongside the flow · Roles &amp; permissions · Administrator</div>
+    <h1>Roles and permissions</h1>
+
+    <div class="app" data-user="Account Admin" data-role="Administrator" data-ini="AA" style="width:1230px">
+      <div class="app-body">
+        <nav class="side">
+          <a>Access requests</a><a>Accounts</a><a class="on">Roles &amp; permissions</a>
+        </nav>
+        <div class="main">
+          <div class="head">
+            <div><h2>Roles and permissions</h2><p>Choose who holds each role and what that role can do.</p></div>
+            <span class="badge b-amber">1 unsaved change</span>
+          </div>
+
+          <div class="fixed">
+            <span class="lock">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#101b33" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Approval order is fixed
+            </span>
+            <div class="flow">
+              <span class="c">Director request</span><i>›</i><span class="c hl">COO decision</span><i>›</i><span class="c">Finance approval</span><i>›</i><span class="c">HR check</span><i>›</i><span class="c">Job description</span><i>›</i><span class="c">Publish</span><i>›</i><span class="c">Hiring decision</span><i>›</i><span class="c hl">Offer</span><i>›</i><span class="c hl">Final sign-off</span>
+            </div>
+          </div>
+
+          <div class="row-cols">
+            <div class="card roles">
+              <h3>Roles</h3>
+              <div class="role"><div class="av">DH</div><div><b>Director</b><span>David Harris</span></div><span class="cnt">9</span></div>
+              <div class="role sel"><div class="av">EC</div><div><b>COO</b><span>Emma Clarke</span></div><span class="cnt">8</span></div>
+              <div class="role"><div class="av">LM</div><div><b>Finance Manager</b><span>Laura Moreno</span></div><span class="cnt">6</span></div>
+              <div class="role"><div class="av">MP</div><div><b>HR Manager</b><span>Maya Patel</span></div><span class="cnt">18</span></div>
+              <div class="role"><div class="av">RK</div><div><b>Hiring Manager</b><span>Robert Kim</span></div><span class="cnt">5</span></div>
+              <div class="role"><div class="av">AG</div><div><b>HR Publisher</b><span>Ana Gomez</span></div><span class="cnt">3</span></div>
+              <div class="role"><div class="av">AM</div><div><b>Delegate</b><span>Avery Morgan</span></div><span class="cnt">2</span></div>
+              <div class="foot">Number = permissions switched on. More ticks give more access, not an earlier or later place in the order.</div>
+            </div>
+
+            <div class="col">
+              <div class="card">
+                <div class="who">
+                  <div class="av">EC</div>
+                  <div><b>COO · Emma Clarke</b><span>emma.clarke@cbi.org · since 2 Jan 2026</span></div>
+                  <button class="btn">Change person</button>
+                </div>
+                <div class="steps">Acts at steps <span class="s">3 COO decision</span><span class="s">12 Offer</span><span class="s">13 Final sign-off</span></div>
+              </div>
+              <div class="card">
+                <h3>What the COO can do</h3>
+                <table class="t">
+                  <thead><tr><th>Area</th><th>Permission</th><th style="text-align:center">Allowed</th></tr></thead>
+                  <tbody>
+                    <tr><td class="area">Job requests</td><td class="perm">View requests sent for a decision</td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area"></td><td class="perm">Approve, send back or reject a request</td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area"></td><td class="perm">Create a job request <small>· Director's task</small></td><td class="ck"><span class="cb"></span></td></tr>
+                    <tr><td class="area">Budget &amp; pay</td><td class="perm">See cost details and pay range</td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area">Candidates</td><td class="perm">See screening results <small>· de-identified only</small></td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr class="chg"><td class="area"></td><td class="perm">Take part in interviews<span class="tag">Changed · was off</span></td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area">Offers</td><td class="perm">Review the locked offer</td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area"></td><td class="perm">Sign the accepted offer</td><td class="ck"><span class="cb on"></span></td></tr>
+                    <tr><td class="area">Publishing</td><td class="perm">Publish job posts <small>· needs a separate access request</small></td><td class="ck"><span class="cb lk"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="col w-260">
+              <div class="card">
+                <h3>Save this change</h3>
+                <div class="field"><label>Change approved by <i class="req">*</i></label><select class="input sel" data-opts="changeby"><option selected>David Harris, Director</option></select></div>
+                <div class="field"><label>Reason <i class="req">*</i></label><div class="input area">COO to join final interviews for senior hires</div></div>
+                <div class="actions"><button class="btn">Cancel</button><button class="btn btn-p">Save changes</button></div>
+                <div class="help" style="margin-top:7px;line-height:1.4">If the person changes, their open items move to the new person. Signed items keep the original name.</div>
+              </div>
+              <div class="card">
+                <h3>Rules</h3>
+                <div class="rule"><span class="ic ok"></span><div><b>Order never changes</b><span>Only people and permissions</span></div></div>
+                <div class="rule"><span class="ic ok"></span><div><b>Director approves, Admin records</b><span>Admin never decides alone</span></div></div>
+                <div class="rule"><span class="ic ok"></span><div><b>No self-change</b><span>Nobody edits their own role</span></div></div>
+                <div class="rule"><span class="ic ok"></span><div><b>Every step has someone</b><span>A role can't be left empty</span></div></div>
+                <div class="rule"><span class="ic ok"></span><div><b>Logged</b><span>Who changed what, when and why</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
