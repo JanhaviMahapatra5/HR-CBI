@@ -611,13 +611,36 @@
   function once(fn) { return function (p) { if (!p._init) { p._init = 1; fn(p); } }; }
 
   /* ======================================================================
-     5. Figma-style comments (stored in this browser only)
+     5. Figma-style comments (shared via /api/comments; this browser only if that is unavailable)
      ====================================================================== */
   var Comments = (function () {
     var KEY = "cbi-hr-prototype-comments-v1", NAMEKEY = "cbi-hr-prototype-commenter";
     var list = [];
     try { list = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { list = []; }
-    var save = function () { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
+    // Shared mode: comments live in /api/comments (Vercel + Redis) so everyone with the link sees them.
+    // If that isn't available (opened as a file, local server, or no database connected) they stay in this browser.
+    var shared = false, API = "api/comments";
+    var keep = function () { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} };
+    var failed = function () { toast("Couldn't reach the shared comment list. Your change is kept in this browser; please try again."); };
+    var save = function (c) { keep(); if (shared && c) fetch(API, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(c) }).then(function (r) { if (!r.ok) failed(); }, failed); };
+    var drop = function (id) { keep(); if (shared) fetch(API + "?id=" + encodeURIComponent(id), { method: "DELETE" }).then(function (r) { if (!r.ok) failed(); }, failed); };
+    function pull(first) {
+      if (location.protocol === "file:") return;
+      fetch(API, { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
+        if (!Array.isArray(data)) return;
+        var wasShared = shared; shared = true;
+        if (first && !localStorage.getItem(KEY + "-uploaded")) {
+          // first visit since sharing was switched on: send this browser's earlier comments up so they aren't lost
+          var have = {}; data.forEach(function (c) { have[c.id] = 1; });
+          list.forEach(function (c) { if (!have[c.id]) { data.push(c); save(c); } });
+          localStorage.setItem(KEY + "-uploaded", "1");
+        }
+        var editing = pop.classList.contains("on") && pop.querySelector("textarea") && document.activeElement && document.activeElement.tagName === "TEXTAREA";
+        list = data; keep(); render(); renderPanel();
+        if (activeId && pop.classList.contains("on") && !editing) { if (find(activeId)) openThread(activeId); else closePop(); }
+        if (!wasShared) renderPanel();
+      }).catch(function () {});
+    }
     // no name is asked: each browser gets its own hidden id, so people can edit or delete only their own comments
     var me = function () { var id = localStorage.getItem(NAMEKEY + "-id"); if (!id) { id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem(NAMEKEY + "-id", id); } return id; };
     var WHO = "Reviewer";
@@ -703,7 +726,7 @@
         '<label for="cmt-text">Your comment</label><textarea id="cmt-text" placeholder="What would you like changed here?"></textarea>' +
         '<div class="row"><button class="cbtn" data-c="cancel">Cancel</button><button class="cbtn p" data-c="post">Post comment</button></div></div>';
       placePop(cx, cy);
-      setTimeout(function () { pop.querySelector("#cmt-text").focus(); }, 30);
+      setTimeout(function () { var ta = pop.querySelector("#cmt-text"); if (ta) ta.focus(); }, 30);
       pop.onclick = function (e) {
         var b = e.target.closest("button"); if (!b) return;
         if (b.classList.contains("x") || b.dataset.c === "cancel") { closePop(); return; }
@@ -711,7 +734,7 @@
           var txt = pop.querySelector("#cmt-text").value.trim();
           if (!txt) { pop.querySelector("#cmt-text").focus(); pop.querySelector("#cmt-text").style.borderColor = "#d64545"; return; }
           var c = { id: uid(), page: page.dataset.id, pageNo: current + 1, pageTitle: titleOf(page), x: pt.x, y: pt.y, target: info.label, rect: info.rect, author: WHO, owner: me(), text: txt, at: Date.now(), resolved: false, replies: [] };
-          list.push(c); save(); setMode(false); closePop(); render(); openThread(c.id); toast("Comment posted. It's saved in this browser.");
+          list.push(c); save(c); setMode(false); closePop(); render(); openThread(c.id); toast(shared ? "Comment posted. Everyone with the link can see it." : "Comment posted. It's saved in this browser.");
         }
       };
     }
@@ -740,13 +763,13 @@
       pop.onclick = function (e) {
         var b = e.target.closest("button"); if (!b) return;
         if (b.classList.contains("x")) { closePop(); return; }
-        if (b.dataset.c === "resolve") { c.resolved = !c.resolved; c.resolvedBy = me(); c.resolvedAt = Date.now(); save(); openThread(c.id); renderPanel(); return; }
-        if (b.dataset.c === "reply") { var t = pop.querySelector("#cmt-reply").value.trim(); if (!t) { pop.querySelector("#cmt-reply").focus(); return; } c.replies.push({ id: uid(), author: WHO, owner: me(), text: t, at: Date.now() }); save(); openThread(c.id); renderPanel(); return; }
+        if (b.dataset.c === "resolve") { c.resolved = !c.resolved; c.resolvedBy = me(); c.resolvedAt = Date.now(); save(c); openThread(c.id); renderPanel(); return; }
+        if (b.dataset.c === "reply") { var t = pop.querySelector("#cmt-reply").value.trim(); if (!t) { pop.querySelector("#cmt-reply").focus(); return; } c.replies.push({ id: uid(), author: WHO, owner: me(), text: t, at: Date.now() }); save(c); openThread(c.id); renderPanel(); return; }
         var mid = b.dataset.mid, m = mid === c.id ? c : c.replies.filter(function (r) { return r.id === mid; })[0];
         if (b.dataset.c === "del") {
           if (!confirm(mid === c.id ? "Delete this comment and its replies?" : "Delete this reply?")) return;
-          if (mid === c.id) { list = list.filter(function (x) { return x.id !== c.id; }); save(); closePop(); renderPanel(); return; }
-          c.replies = c.replies.filter(function (r) { return r.id !== mid; }); save(); openThread(c.id); return;
+          if (mid === c.id) { list = list.filter(function (x) { return x.id !== c.id; }); drop(c.id); closePop(); renderPanel(); return; }
+          c.replies = c.replies.filter(function (r) { return r.id !== mid; }); save(c); openThread(c.id); return;
         }
         if (b.dataset.c === "edit") {
           var box = pop.querySelector('.cmt-msg[data-mid="' + mid + '"] .txt');
@@ -754,7 +777,7 @@
           box.querySelector("textarea").focus(); return;
         }
         if (b.dataset.c === "cancel-edit") { openThread(c.id); return; }
-        if (b.dataset.c === "save-edit") { var v = pop.querySelector('.cmt-msg[data-mid="' + mid + '"] textarea').value.trim(); if (v) { m.text = v; m.edited = true; save(); } openThread(c.id); renderPanel(); }
+        if (b.dataset.c === "save-edit") { var v = pop.querySelector('.cmt-msg[data-mid="' + mid + '"] textarea').value.trim(); if (v) { m.text = v; m.edited = true; save(c); } openThread(c.id); renderPanel(); }
       };
     }
 
@@ -777,7 +800,7 @@
       shown.forEach(function (c) { if (!groups[c.page]) { groups[c.page] = []; order.push(c.page); } groups[c.page].push(c); });
       order.sort(function (a, b) { return (bySlug[a] || 0) - (bySlug[b] || 0); });
       var nOpen = list.filter(function (c) { return !c.resolved; }).length;
-      panel.innerHTML = '<header><h2>Comments <button title="Close">×</button></h2><p>Saved in this browser only. Other people and devices can’t see them unless you share this browser.</p>' +
+      panel.innerHTML = '<header><h2>Comments <button title="Close">×</button></h2><p>' + (shared ? "Shared: everyone who opens this link sees the same comments." : "Saved in this browser only. Other people and devices can’t see them.") + '</p>' +
         '<div class="filters"><button data-f="open" class="' + (filter === "open" ? "on" : "") + '">Open (' + nOpen + ')</button><button data-f="done" class="' + (filter === "done" ? "on" : "") + '">Resolved (' + (list.length - nOpen) + ')</button><button data-f="all" class="' + (filter === "all" ? "on" : "") + '">All (' + list.length + ")</button></div></header>" +
         '<div class="list">' + (order.length ? order.map(function (slug) {
           var g = groups[slug], i = bySlug[slug];
@@ -785,14 +808,30 @@
             return '<div class="item' + (c.resolved ? " resolved" : "") + '" data-id="' + c.id + '"><div class="num">' + numberOf(c) + '</div><div><div class="t">' + esc(c.text.length > 110 ? c.text.slice(0, 107) + "…" : c.text) + '</div><div class="meta">' + esc(c.author || "Someone") + " · " + fmt(c.at) + (c.replies.length ? " · " + c.replies.length + " repl" + (c.replies.length > 1 ? "ies" : "y") : "") + (c.resolved ? " · Resolved" : "") + "</div></div></div>";
           }).join("") + "</div>";
         }).join("") : '<div class="empty">' + (list.length ? "Nothing here with this filter." : "No comments yet.<br><br>Click <b>Comment</b> at the top, then click anywhere on a screen.") + "</div>") +
-        '</div><footer>You can edit or delete only the comments made in this browser.</footer>';
+        '</div><footer>You can edit or delete only the comments made in this browser.' + (list.length ? ' <button class="cbtn" id="cmt-csv" style="margin-left:6px;padding:3px 10px;font-size:13px">Download all as CSV</button>' : "") + '</footer>';
     }
     panel.addEventListener("click", function (e) {
       if (e.target.closest("h2 button")) { panel.classList.remove("on"); return; }
       var f = e.target.closest("[data-f]"); if (f) { filter = f.dataset.f; renderPanel(); return; }
       var it = e.target.closest(".item"); if (it) openThread(it.dataset.id);
+      if (e.target.closest("#cmt-csv")) downloadCsv();
     });
-    window.addEventListener("storage", function (e) { if (e.key === KEY) { try { list = JSON.parse(e.newValue || "[]"); } catch (x) {} render(); renderPanel(); } });
+    function downloadCsv() {
+      var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+      var rows = [["Screen no.", "Screen", "Comment no.", "Where", "Type", "Text", "Date", "Status"]];
+      list.slice().sort(function (a, b) { return (bySlug[a.page] || 0) - (bySlug[b.page] || 0) || a.at - b.at; }).forEach(function (c) {
+        var no = (bySlug[c.page] != null ? bySlug[c.page] + 1 : c.pageNo);
+        rows.push([no, c.pageTitle, numberOf(c), c.target, "Comment", c.text, fmt(c.at), c.resolved ? "Resolved" : "Open"]);
+        c.replies.forEach(function (r) { rows.push([no, c.pageTitle, numberOf(c), c.target, "Reply", r.text, fmt(r.at), ""]); });
+      });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" }));
+      a.download = "cbi-hr-comments-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+    }
+    pull(true);
+    setInterval(function () { if (!document.hidden) pull(false); }, 15000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) pull(false); });
+    window.addEventListener("storage", function (e) { if (!shared && e.key === KEY) { try { list = JSON.parse(e.newValue || "[]"); } catch (x) {} render(); renderPanel(); } });
 
     return { render: render, setMode: setMode, closePop: closePop };
   })();
